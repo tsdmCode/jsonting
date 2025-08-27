@@ -1,32 +1,56 @@
 // write cool JS hwere!!
- const userSelect = document.getElementById("userSelect");
-    const nameInput = document.getElementById("nameInput");
-    const ageInput = document.getElementById("ageInput");
-    const colorInput = document.getElementById("colorInput");
-    const saveButton = document.getElementById("saveButton");
+const userSelect = document.getElementById('userSelect');
+const nameInput = document.getElementById('nameInput');
+const ageInput = document.getElementById('ageInput');
+const colorInput = document.getElementById('colorInput');
+const saveButton = document.getElementById('saveButton');
 
-    // Event listener: vis data for valgt bruger
-  function userSelectChange() {
-      const selectedUser = userSelect.value;
-       console.log('change user to: '+selectedUser);
-      // TODO: Hent data fra localStorage og vis i formularen
-      
-    };
+// Event listener: vis data for valgt bruger
 
-    // Event listener: gem data fra formularen
-    saveButton.addEventListener("click", () => {
-        console.log("save data");
-        
-      const selectedUser = userSelect.value;
-      const name = nameInput.value;
-      const age = ageInput.value;
-      const color = colorInput.value;
+function getAllUsers() {
+  const users = localStorage.getItem('users');
+  return users
+    ? JSON.parse(users)
+    : {
+        bruger1: { navn: '', alder: '', color: '' },
+        bruger2: { navn: '', alder: '', color: '' },
+        bruger3: { navn: '', alder: '', color: '' },
+        bruger4: { navn: '', alder: '', color: '' },
+      };
+}
 
-      // TODO: Gem data i localStorage for den valgte bruger
+userSelect.addEventListener('change', userSelectChange);
 
+function userSelectChange() {
+  const selectedUser = userSelect.value;
+  console.log('change user to: ' + selectedUser);
+  // TODO: Hent data fra localStorage og vis i formularen
 
+  const users = getAllUsers();
+  const user = users[selectedUser];
 
-    });
+  const { navn, alder, color } = user;
 
-    // Vis data for første bruger ved load
-    window.onload = userSelectChange;
+  nameInput.value = navn;
+  ageInput.value = alder;
+  colorInput.value = color;
+}
+
+// Event listener: gem data fra formularen
+saveButton.addEventListener('click', () => {
+  console.log('save data');
+
+  const selectedUser = userSelect.value;
+  const name = nameInput.value;
+  const age = ageInput.value;
+  const color = colorInput.value;
+
+  // TODO: Gem data i localStorage for den valgte bruger
+  const users = getAllUsers();
+  users[selectedUser] = { navn: name, alder: age, color: color };
+
+  localStorage.setItem('users', JSON.stringify(users));
+});
+
+// Vis data for første bruger ved load
+window.onload = userSelectChange;
