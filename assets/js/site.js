@@ -6,33 +6,19 @@ const colorInput = document.getElementById('colorInput');
 const saveButton = document.getElementById('saveButton');
 
 // Event listener: vis data for valgt bruger
-
-function getAllUsers() {
-  const users = localStorage.getItem('users');
-  return users
-    ? JSON.parse(users)
-    : {
-        bruger1: { navn: '', alder: '', color: '' },
-        bruger2: { navn: '', alder: '', color: '' },
-        bruger3: { navn: '', alder: '', color: '' },
-        bruger4: { navn: '', alder: '', color: '' },
-      };
-}
-
 userSelect.addEventListener('change', userSelectChange);
 
 function userSelectChange() {
   const selectedUser = userSelect.value;
   console.log('change user to: ' + selectedUser);
-  // TODO: Hent data fra localStorage og vis i formularen
 
-  const users = getAllUsers();
+  const users = getUsers();
   const user = users[selectedUser];
 
-  const { navn, alder, color } = user;
+  const { name, age, color } = user;
 
-  nameInput.value = navn;
-  ageInput.value = alder;
+  nameInput.value = name;
+  ageInput.value = age;
   colorInput.value = color;
 }
 
@@ -45,12 +31,25 @@ saveButton.addEventListener('click', () => {
   const age = ageInput.value;
   const color = colorInput.value;
 
-  // TODO: Gem data i localStorage for den valgte bruger
-  const users = getAllUsers();
-  users[selectedUser] = { navn: name, alder: age, color: color };
+  //henter dataen og gemmer de nye værdier for den valgte bruger
+  const users = getUsers();
+  users[selectedUser] = { name, age, color };
 
   localStorage.setItem('users', JSON.stringify(users));
 });
+
+function getUsers() {
+  //funktion der henter vores users object fra local og returnerer et tomt object hvis users objectet ikke findes aka first use scenarie
+  const users = localStorage.getItem('users');
+  return users
+    ? JSON.parse(users)
+    : {
+        bruger1: { name: '', age: '', color: '' },
+        bruger2: { name: '', age: '', color: '' },
+        bruger3: { name: '', age: '', color: '' },
+        bruger4: { name: '', age: '', color: '' },
+      };
+}
 
 // Vis data for første bruger ved load
 window.onload = userSelectChange;
